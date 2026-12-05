@@ -17,6 +17,11 @@ Inside each style, badges go in a category folder, the same ones Devin's Badges 
 `translate` and `unsupported`. A badge is two files, `<name>_vector.svg` and
 `<name>_<height>h.png`, with the name in lowercase and words joined by hyphens.
 
+Separators are not built from a template. They are made by hand as PNGs and live in
+`assets/workshop-separator/` (1712×154) and `assets/nexus-separator/` (1083×60), with a
+folder per game and one `<section>_<height>h.png` per section. The build script does not
+touch them.
+
 ## Template
 
 A compact minimal badge, with the icon left out:
