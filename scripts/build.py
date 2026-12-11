@@ -3,10 +3,12 @@ Builds the badge assets from their vector sources.
 
 Every compact minimal badge gets a cozy minimal counterpart scaled up from it, unless one
 already exists, so a cozy badge drawn by hand is never overwritten. Every vector badge is
-then rendered to a PNG at its style's recommended height.
+then rendered to a PNG at its style's recommended height. Last, the Steam Workshop
+separators are generated and rendered, see separators.py.
 
 Usage: python scripts/build.py
-Needs ImageMagick 7 (`magick`) on the PATH, built with librsvg for SVG support.
+Needs ImageMagick 7 (`magick`) on the PATH, built with librsvg for SVG support, and for
+the separators the uharfbuzz package and the Inter font.
 """
 
 # Dependencies
@@ -15,6 +17,8 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ElementTree
 from pathlib import Path
+
+import separators
 
 # Constants
 
@@ -116,9 +120,10 @@ def createCozy(compactPath: Path, cozyPath: Path) -> None:
 	cozyPath.write_text(text + "\n", encoding="utf-8", newline="\n")
 
 
-def renderPng(vectorPath: Path, side: int, height: int) -> Path:
-	"""Renders a vector badge to a PNG next to it, named after its height."""
+def renderPng(vectorPath: Path, width: int, side: int, height: int) -> Path:
+	"""Renders a vector of width by side units to a PNG next to it, named after its height."""
 	pngPath = vectorPath.with_name(vectorPath.name.replace("_vector.svg", f"_{height}h.png"))
+	pngWidth = round(width * height / side)
 
 	# Draw the vector at four times the target size, then scale down to exactly the target.
 	# Drawing straight at the target density rounds the size down, giving 63px for 64px,
@@ -131,7 +136,7 @@ def renderPng(vectorPath: Path, side: int, height: int) -> Path:
 		"-background", "none",
 		"-density", formatNumber(DEFAULT_DENSITY * SUPERSAMPLING * height / side),
 		str(vectorPath),
-		"-resize", f"{height}x{height}!",
+		"-resize", f"{pngWidth}x{height}!",
 		"-depth", "8",
 		"-define", "png:exclude-chunks=date,time",
 		str(pngPath),
@@ -152,8 +157,13 @@ def main() -> int:
 
 	for style, (side, height) in STYLE_SIZES.items():
 		for vectorPath in sorted((ASSETS_DIRECTORY / style).rglob("*_vector.svg")):
-			pngPath = renderPng(vectorPath, side, height)
+			pngPath = renderPng(vectorPath, side, side, height)
 			print(f"Rendered {pngPath.relative_to(ASSETS_DIRECTORY)}")
+
+	# Separators are generated in full every time, since nothing about them is drawn by hand
+	for vectorPath in separators.createSeparators():
+		pngPath = renderPng(vectorPath, separators.WIDTH, separators.HEIGHT, separators.PNG_HEIGHT)
+		print(f"Rendered {pngPath.relative_to(ASSETS_DIRECTORY)}")
 
 	return 0
 

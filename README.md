@@ -33,22 +33,25 @@ for compact.
 
 ## Separators
 
-Section headers I put between the parts of a mod description, one set per game. They are
-PNG only, with a transparent background and light lettering, so they suit the dark pages
-they were made for.
+Section headers I put between the parts of a mod description.
 
-| Set | Height | Path | Sections |
-|---|---|---|---|
-| Steam Workshop | 154px | `workshop-separator/<game>` | `compatibility`, `contents`, `credits`, `description`, `issues-bugs` |
-| Nexus Mods | 60px | `nexus-separator/<game>` | `compatibility`, `credits`, `features`, `load-order`, `requirements` |
-
-The Workshop games are `kerbal-space-program`, `project-zomboid`, `rimworld` and
-`stationeers`. Nexus Mods has `fallout-4` so far.
+The Steam Workshop set is one look for every game: a dark panel with a badge-style icon
+tile, so the headers match the badges and every mod page looks like part of the same
+family. The PNG is 1260×112, twice the 630px Steam shows description images at, so it
+stays sharp on high DPI screens.
 
 <p align="center">
-	<img alt="Description" src="assets/workshop-separator/rimworld/description_154h.png">
-	<img alt="Requirements" src="assets/nexus-separator/fallout-4/requirements_60h.png">
+	<img alt="Description" width="630" src="assets/workshop-separator/description_112h.png">
+	<img alt="Issues / bugs" width="630" src="assets/workshop-separator/issues-bugs_112h.png">
 </p>
+
+| Set | Size | Path | Sections |
+|---|---|---|---|
+| Steam Workshop | 630×56, PNG 1260×112 | `workshop-separator` | `description`, `contents`, `compatibility`, `issues-bugs`, `credits` |
+| Nexus Mods | PNG 1083×60 | `nexus-separator/fallout-4` | `compatibility`, `credits`, `features`, `load-order`, `requirements` |
+
+The Nexus Mods set is made by hand in Fallout 4's style, since it is only used there so
+far.
 
 ## Using them
 
@@ -74,10 +77,10 @@ Markdown works as well, at the badge's default size:
 
 Some sites, mod portals among them, do not show SVGs. The PNG is there for those.
 
-Separators go in the same way, with the game in place of the category:
+Separators go in the same way:
 
 ```
-https://cdn.jsdelivr.net/gh/aspctt/aspctt-badges@main/assets/workshop-separator/rimworld/description_154h.png
+https://cdn.jsdelivr.net/gh/aspctt/aspctt-badges@main/assets/workshop-separator/description_112h.png
 ```
 
 Steam Workshop and Nexus Mods descriptions both take them as `[img]<url>[/img]`.
@@ -86,7 +89,8 @@ Steam Workshop and Nexus Mods descriptions both take them as `[img]<url>[/img]`.
 
 [docs/DESIGN.md](docs/DESIGN.md) has the template, the sizes and the steps for adding a
 badge. In short, a new badge is drawn once as compact minimal, and `scripts/build.py`
-makes the cozy one and renders both PNGs.
+makes the cozy one and renders both PNGs. The Workshop separators are generated in full
+from the list in `scripts/separators.py`, so a new section is one line there.
 
 ## License
 

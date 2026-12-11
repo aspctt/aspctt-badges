@@ -13,10 +13,23 @@ is itself marked CC0 1.0.
   https://github.com/intergrav/devins-badges
 
 
+THIRD-PARTY
+
+The Steam Workshop separators use icons from Tabler Icons by Paweł Kuna, under the MIT
+License. Its text is in scripts/icons/LICENSE.
+
+  https://github.com/tabler/tabler-icons
+
+Their lettering is drawn from Inter by Rasmus Andersson, under the SIL Open Font
+License. The font itself is not included, only outlines of the text.
+
+  https://rsms.me/inter/
+
+
 TRADEMARKS
 
-The logos and names shown on the badges, and the game names and logo-style lettering on
-the separators, are trademarks of their respective owners. CC0 covers the designs only,
+The logos and names shown on the badges, and the logo-style lettering on the Nexus Mods
+separators, are trademarks of their respective owners. CC0 covers the designs only,
 not those logos, and using a badge or separator does not mean its owner endorses the
 project it appears on.
 
