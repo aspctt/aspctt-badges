@@ -40,7 +40,7 @@ SECTIONS = (
 	{"name": "description", "title": "Description", "kicker": "What this mod does", "icon": "file-description"},
 	{"name": "contents", "title": "Contents", "kicker": "What's included", "icon": "package"},
 	{"name": "compatibility", "title": "Compatibility", "kicker": "Other mods and versions", "icon": "puzzle"},
-	{"name": "issues-bugs", "title": "Issues / bugs", "kicker": "Known problems", "icon": "bug"},
+	{"name": "issues-bugs", "title": "Issues / Bugs", "kicker": "Known problems", "icon": "bug"},
 	{"name": "credits", "title": "Credits", "kicker": "Who made this possible", "icon": "heart"},
 )
 

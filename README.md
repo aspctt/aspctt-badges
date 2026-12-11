@@ -42,7 +42,7 @@ stays sharp on high DPI screens.
 
 <p align="center">
 	<img alt="Description" width="630" src="assets/workshop-separator/description_112h.png">
-	<img alt="Issues / bugs" width="630" src="assets/workshop-separator/issues-bugs_112h.png">
+	<img alt="Issues / Bugs" width="630" src="assets/workshop-separator/issues-bugs_112h.png">
 </p>
 
 | Set | Size | Path | Sections |
